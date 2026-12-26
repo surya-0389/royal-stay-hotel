@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Stay Hotel | Luxury Rooms & Marriage Halls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-brand">Royal<span>Stay</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#halls">Marriage Hall</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="admin/login.html" class="btn btn-primary" style="padding:10px 20px;font-size:0.85rem;">Admin Login</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-content reveal">
+      <div class="hero-badge">✦ Now Accepting Online Bookings ✦</div>
+      <h1>Experience <span>Royal Luxury</span></h1>
+      <p>Elegant rooms, grand marriage halls &amp; seamless online booking with secure payment. Your perfect stay begins here.</p>
+      <div class="hero-actions">
+        <a href="#rooms" class="btn btn-primary">Book a Room</a>
+        <a href="#halls" class="btn btn-outline">Marriage Halls</a>
+      </div>
+    </div>
+
+    <!-- Search widget -->
+    <div class="search-widget reveal">
+      <div class="input-group">
+        <label>Check-in</label>
+        <input type="date" id="search-checkin">
+      </div>
+      <div class="input-group">
+        <label>Check-out</label>
+        <input type="date" id="search-checkout">
+      </div>
+      <div class="input-group">
+        <label>Guests</label>
+        <select id="search-guests">
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4+ Guests</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <button class="btn btn-primary" style="padding:16px 24px;font-size:0.9rem;">Check Availability</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title reveal">Why Choose Royal Stay</h2>
+      <p class="section-subtitle reveal">World-class amenities designed for your comfort and celebrations.</p>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="icon">🛏️</div>
+          <h3>Luxurious Rooms</h3>
+          <p>Elegant interiors with premium bedding and modern comforts.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="icon">🏛️</div>
+          <h3>Marriage Halls</h3>
+          <p>Grand banquet spaces for weddings and celebrations.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="icon">💳</div>
+          <h3>Secure Payments</h3>
+          <p>Encrypted online payment gateway for instant booking.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="icon">🕒</div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock assistance for all your needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Preview -->
+  <section class="section" id="rooms" style="background:#0f0f1a;">
+    <div class="container">
+      <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;">
+        <div>
+          <h2 class="section-title" style="text-align:left;">Our Rooms</h2>
+          <p class="section-subtitle" style="text-align:left;">Comfort meets elegance in every suite.</p>
+        </div>
+        <a href="rooms.html" class="btn btn-outline">View All Rooms</a>
+      </div>
+      <div id="rooms-grid" class="grid-cards"></div>
+    </div>
+  </section>
+
+  <!-- Marriage Halls Preview -->
+  <section class="section" id="halls">
+    <div class="container">
+      <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;">
+        <div>
+          <h2 class="section-title">Marriage & Banquet Halls</h2>
+          <p class="section-subtitle">Celebrate your most precious moments in grandeur.</p>
+        </div>
+        <a href="marriage-hall.html" class="btn btn-gold">View All Halls</a>
+      </div>
+      <div id="halls-grid" class="grid-cards"></div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="section" style="background:linear-gradient(135deg,#161625 0%,#0f0f1a 100%);">
+    <div class="container reveal" style="text-align:center;">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Have questions? Reach out to our hospitality team.</p>
+      <div class="checkin-checkout" style="justify-content:center;max-width:500px;margin:0 auto 30px;">
+        <div class="item">
+          <div class="label">Check-in</div>
+          <div class="value" id="ci-value">2:00 PM</div>
+        </div>
+        <div class="item">
+          <div class="label">Check-out</div>
+          <div class="value" id="co-value">11:00 AM</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Royal Stay Hotel</h4>
+          <p>Luxury comfort and unforgettable moments in the heart of the city.</p>
+          <div class="socials">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+            <a href="#">💼</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p><strong>Phone:</strong> <span id="footer-phone">+91 98765 43210</span></p>
+          <p><strong>Email:</strong> <span id="footer-email">bookings@royalstayhotel.com</span></p>
+          <p><strong>Address:</strong> <span id="footer-address">123 Grand Avenue, Mumbai</span></p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <p><a href="#rooms">Book a Room</a></p>
+          <p><a href="#halls">Marriage Halls</a></p>
+          <p><a href="admin/login.html">Admin Login</a></p>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Royal Stay Hotel. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
