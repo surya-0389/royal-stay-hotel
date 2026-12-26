@@ -29,6 +29,16 @@ npm start
 # open http://localhost:3000
 ```
 
+## 🌐 Share Online Instantly (one click)
+
+Double-click **`start-public.bat`** — it will:
+1. Start the hotel server if it isn't running
+2. Open two public tunnels (Cloudflare + Serveo for backup)
+3. Print the live Website and Admin links and save them to `SHARE-LINKS.txt`
+
+> These links are temporary — they stay up while your PC is on and connected.
+> If a tunnel URL expires, just run `start-public.bat` again for fresh links.
+
 **Admin panel:** `http://localhost:3000/admin/login.html`  
 **Default password:** `admin123` (set `ADMIN_PASSWORD` env var to change)
 
