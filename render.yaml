@@ -1,9 +1,13 @@
 services:
   - type: web
-    name: royal-stay-hotel
-    env: node
+    name: royal-stay-hotel-surya0389
+    runtime: node
+    plan: free
     buildCommand: npm install
     startCommand: npm start
+    autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
+      - key: ADMIN_PASSWORD
+        sync: false
