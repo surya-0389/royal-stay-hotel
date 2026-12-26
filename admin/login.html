@@ -3,31 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login | Royal Stay Hotel</title>
+  <title>Management Login | Royal Stay Hotel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="login-body">
+
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow"></div>
 
   <div class="admin-login-wrap">
-    <div class="admin-login-card">
-      <div class="lock">🔐</div>
+    <!-- Animated background layers -->
+    <div class="login-bg"></div>
+    <div class="login-orb orb-1"></div>
+    <div class="login-orb orb-2"></div>
+    <div class="login-orb orb-3"></div>
+    <div class="login-grid-lines"></div>
+
+    <!-- Brand top-left -->
+    <a href="../index.html" class="login-brand"><span class="crown-icon">👑</span>Royal<span>Stay</span></a>
+
+    <!-- Login card -->
+    <div class="admin-login-card login-card-enhanced" id="login-card">
+      <div class="login-shine"></div>
+
+      <div class="lock">
+        <span class="lock-icon">🔐</span>
+        <span class="lock-ring"></span>
+      </div>
+
       <h2>Management Login</h2>
       <p>Authorized access only — manage bookings, payments &amp; website content.</p>
 
-      <form id="admin-login-form">
+      <form id="admin-login-form" autocomplete="off">
         <div class="form-group">
-          <label>Admin Password</label>
-          <input type="password" id="admin-password" placeholder="Enter admin password" required autofocus>
+          <label for="admin-password">Admin Password</label>
+          <div class="password-wrap">
+            <span class="field-icon">🔑</span>
+            <input type="password" id="admin-password" placeholder="Enter admin password" required autofocus autocomplete="current-password">
+            <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password" title="Show password">👁️</button>
+          </div>
+          <div class="caps-warning" id="caps-warning">⚠️ Caps Lock is ON</div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In →</button>
+
+        <label class="remember-row">
+          <input type="checkbox" id="remember-me">
+          <span class="checkbox-ui"></span>
+          <span>Keep me signed in on this device</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-block login-submit" id="login-submit">
+          <span class="btn-label">Sign In</span>
+          <span class="btn-arrow">→</span>
+        </button>
       </form>
 
+      <div class="login-divider"><span>Secure Access</span></div>
+
+      <div class="login-features">
+        <div class="lf-item"><span>📋</span>Bookings</div>
+        <div class="lf-item"><span>💳</span>Payments</div>
+        <div class="lf-item"><span>✏️</span>Website Editor</div>
+      </div>
+
       <p class="demo-hint">Demo password: <code>admin123</code></p>
-      <p style="margin-top:22px;"><a href="../index.html" style="color:var(--gold-light);text-decoration:none;font-size:0.85rem;">← Back to Website</a></p>
+      <a href="../index.html" class="login-back">← Back to Website</a>
     </div>
+
+    <div class="login-footer-note">🔒 Protected by 256-bit encrypted session tokens</div>
   </div>
 
   <script src="../js/admin.js"></script>

@@ -4,7 +4,7 @@
    ========================================================================== */
 
 const API = '/api';
-let token = sessionStorage.getItem('adminToken');
+let token = sessionStorage.getItem('adminToken') || localStorage.getItem('adminToken');
 let hotelInfo = null;
 let chartInstance = null;
 
@@ -31,14 +31,62 @@ function toast(msg, type = 'success') {
 /* ---------- Login page ---------- */
 const adminLoginForm = document.getElementById('admin-login-form');
 if (adminLoginForm) {
+  const passInput = document.getElementById('admin-password');
+  const toggleBtn = document.getElementById('toggle-password');
+  const capsWarn = document.getElementById('caps-warning');
+  const rememberBox = document.getElementById('remember-me');
+  const card = document.getElementById('login-card');
+  const submitBtn = document.getElementById('login-submit');
+  const submitLabel = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+
+  // Show / hide password
+  if (toggleBtn && passInput) {
+    toggleBtn.addEventListener('click', () => {
+      const showing = passInput.type === 'text';
+      passInput.type = showing ? 'password' : 'text';
+      toggleBtn.textContent = showing ? '👁️' : '🙈';
+      toggleBtn.title = showing ? 'Show password' : 'Hide password';
+      passInput.focus();
+    });
+  }
+
+  // Caps Lock detection
+  if (passInput && capsWarn) {
+    const checkCaps = (e) => {
+      if (typeof e.getModifierState === 'function') {
+        capsWarn.classList.toggle('show', e.getModifierState('CapsLock'));
+      }
+    };
+    passInput.addEventListener('keydown', checkCaps);
+    passInput.addEventListener('keyup', checkCaps);
+    passInput.addEventListener('blur', () => capsWarn.classList.remove('show'));
+  }
+
+  // Click demo password to auto-fill
+  const demoCode = document.querySelector('.demo-hint code');
+  if (demoCode && passInput) {
+    demoCode.style.cursor = 'pointer';
+    demoCode.title = 'Click to fill';
+    demoCode.addEventListener('click', () => {
+      passInput.value = demoCode.textContent.trim();
+      passInput.focus();
+      toast('Password filled — click Sign In.');
+    });
+  }
+
   adminLoginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = adminLoginForm.querySelector('button[type="submit"]');
-    const original = btn.textContent;
-    btn.textContent = 'Signing in...';
-    btn.disabled = true;
+    const btn = submitBtn || adminLoginForm.querySelector('button[type="submit"]');
 
-    const password = document.getElementById('admin-password').value;
+    // Clear previous error
+    const prevErr = document.getElementById('login-error');
+    if (prevErr) prevErr.style.display = 'none';
+
+    btn.disabled = true;
+    btn.classList.add('loading');
+    if (submitLabel) submitLabel.textContent = 'Verifying...';
+
+    const password = passInput.value;
 
     try {
       const res = await fetch(`${API}/admin/login`, {
@@ -49,7 +97,12 @@ if (adminLoginForm) {
       const data = await res.json();
       if (data.success) {
         token = data.token;
-        sessionStorage.setItem('adminToken', token);
+        if (rememberBox && rememberBox.checked) {
+          localStorage.setItem('adminToken', token);
+        } else {
+          sessionStorage.setItem('adminToken', token);
+        }
+        if (submitLabel) submitLabel.textContent = 'Welcome back!';
         window.location.href = DASHBOARD_URL;
         return;
       }
@@ -57,8 +110,9 @@ if (adminLoginForm) {
     } catch (err) {
       showLoginError('Server not reachable. Start the backend first.');
     } finally {
-      btn.textContent = original;
       btn.disabled = false;
+      btn.classList.remove('loading');
+      if (submitLabel) submitLabel.textContent = 'Sign In';
     }
   });
 
@@ -72,6 +126,12 @@ if (adminLoginForm) {
     }
     el.textContent = msg;
     el.style.display = 'block';
+    if (card) {
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+    toast(msg, 'error');
   }
 }
 
@@ -95,6 +155,7 @@ async function initDashboard() {
     logoutBtn.addEventListener('click', async () => {
       try { await fetch(`${API}/admin/logout`, { method: 'POST', headers: authHeaders() }); } catch (e) {}
       sessionStorage.removeItem('adminToken');
+      localStorage.removeItem('adminToken');
       token = null;
       window.location.href = LOGIN_URL;
     });
