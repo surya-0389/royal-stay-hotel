@@ -6,23 +6,27 @@
   <title>Admin Login | Royal Stay Hotel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <div class="admin-login-wrap">
-    <div class="admin-login-card reveal">
-      <h2>Admin Panel</h2>
-      <p>Authorized management access only</p>
+    <div class="admin-login-card">
+      <div class="lock">🔐</div>
+      <h2>Management Login</h2>
+      <p>Authorized access only — manage bookings, payments &amp; website content.</p>
+
       <form id="admin-login-form">
-        <div class="form-group" style="text-align:left;">
-          <label style="display:block;margin-bottom:8px;font-weight:600;">Admin Password</label>
-          <input type="password" id="admin-password" placeholder="Enter admin password" required>
+        <div class="form-group">
+          <label>Admin Password</label>
+          <input type="password" id="admin-password" placeholder="Enter admin password" required autofocus>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        <button type="submit" class="btn btn-primary btn-block">Sign In →</button>
       </form>
-      <p style="margin-top:20px;font-size:0.85rem;color:var(--text-dim);">Default password: <code>admin123</code></p>
+
+      <p class="demo-hint">Demo password: <code>admin123</code></p>
+      <p style="margin-top:22px;"><a href="../index.html" style="color:var(--gold-light);text-decoration:none;font-size:0.85rem;">← Back to Website</a></p>
     </div>
   </div>
 

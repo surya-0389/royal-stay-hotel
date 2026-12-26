@@ -3,35 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rooms | Royal Stay Hotel</title>
+  <title>Rooms & Suites | Royal Stay Hotel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <div class="preloader"><div class="crown">👑</div><div class="ring"></div><div class="brand-text">Royal Stay</div></div>
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
   <nav class="navbar" id="navbar">
     <div class="container">
-      <a href="index.html" class="nav-brand">Royal<span>Stay</span></a>
+      <a href="index.html" class="nav-brand"><span class="crown-icon">👑</span>Royal<span>Stay</span></a>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="#rooms">Rooms</a></li>
-        <li><a href="marriage-hall.html">Marriage Hall</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="marriage-hall.html">Marriage Halls</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
         <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="admin/login.html" class="btn btn-primary btn-sm">Admin Login</a></li>
       </ul>
       <button class="nav-toggle" id="nav-toggle">☰</button>
     </div>
   </nav>
 
-  <section class="section">
+  <section class="page-banner" style="background-image:url('assets/images/hero.jpg');">
     <div class="container">
-      <h2 class="section-title reveal">Choose Your Stay</h2>
-      <p class="section-subtitle reveal">Every room designed with luxury, comfort and a view to remember.</p>
-      <div id="rooms-grid" class="grid-cards reveal"></div>
+      <div class="breadcrumb">Home › Rooms</div>
+      <h2>Choose Your Stay</h2>
+      <p>Every room is designed with luxury, comfort and a view to remember.</p>
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div id="rooms-grid" class="grid-cards"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="copyright" style="border:none;padding-top:0;">© 2026 Royal Stay Hotel. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
   <script src="js/main.js"></script>
 </body>
 </html>

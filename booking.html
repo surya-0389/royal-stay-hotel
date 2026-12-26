@@ -6,84 +6,102 @@
   <title>Online Booking | Royal Stay Hotel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <div class="preloader"><div class="crown">👑</div><div class="ring"></div><div class="brand-text">Royal Stay</div></div>
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
   <nav class="navbar" id="navbar">
     <div class="container">
-      <a href="index.html" class="nav-brand">Royal<span>Stay</span></a>
+      <a href="index.html" class="nav-brand"><span class="crown-icon">👑</span>Royal<span>Stay</span></a>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="rooms.html">Rooms</a></li>
-        <li><a href="marriage-hall.html">Marriage Hall</a></li>
+        <li><a href="marriage-hall.html">Marriage Halls</a></li>
         <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="admin/login.html" class="btn btn-primary btn-sm">Admin Login</a></li>
       </ul>
       <button class="nav-toggle" id="nav-toggle">☰</button>
     </div>
   </nav>
 
   <section class="booking-page">
-    <div class="booking-hero reveal">
-      <h2 class="section-title">Book Your Stay</h2>
-      <p>Fill in your details and proceed to secure online payment.</p>
-    </div>
+    <div class="container">
+      <div class="booking-hero">
+        <span class="eyebrow">Reservation</span>
+        <h2 class="section-title" style="margin-bottom:6px;">Book Your Stay or Event</h2>
+        <p>Fill in your details, see your total instantly, then pay securely online.</p>
+      </div>
 
-    <div class="booking-form-wrap reveal">
-      <form id="booking-form">
-        <input type="hidden" id="booking-type" value="">
-        <input type="hidden" id="booking-price" value="0">
+      <div class="booking-layout">
+        <div class="booking-form-wrap">
+          <form id="booking-form">
+            <div class="form-group">
+              <label>Select Room or Marriage Hall</label>
+              <select id="booking-type" required></select>
+            </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" id="guest-name" placeholder="John Doe" required>
-          </div>
-          <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" id="guest-email" placeholder="john@example.com" required>
-          </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="guest-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="guest-email" placeholder="john@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="guest-phone" placeholder="+91 98765 43210" required>
+              </div>
+              <div class="form-group">
+                <label>Number of Guests</label>
+                <select id="guest-count" required>
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5+ Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Check-in / Event Date</label>
+                <input type="date" id="check-in-date" required>
+              </div>
+              <div class="form-group">
+                <label>Check-out Date</label>
+                <input type="date" id="check-out-date" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Special Requests (optional)</label>
+              <textarea id="special-requests" rows="3" placeholder="Decorations, catering, early check-in..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Proceed to Payment →</button>
+          </form>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label>Phone Number</label>
-            <input type="tel" id="guest-phone" placeholder="+91 98765 43210" required>
-          </div>
-          <div class="form-group">
-            <label>Number of Guests</label>
-            <select id="guest-count" required>
-              <option value="1">1 Guest</option>
-              <option value="2">2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5">5+ Guests</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>Check-in Date</label>
-            <input type="date" id="check-in-date" required>
-          </div>
-          <div class="form-group">
-            <label>Check-out Date</label>
-            <input type="date" id="check-out-date" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Special Requests (optional)</label>
-          <textarea id="special-requests" rows="3" placeholder="Any special arrangements?"></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block">Proceed to Payment</button>
-      </form>
+        <aside class="summary-card">
+          <h3>📋 Booking Summary</h3>
+          <div id="booking-summary"></div>
+        </aside>
+      </div>
     </div>
   </section>
 
+  <button class="back-to-top" aria-label="Back to top">↑</button>
   <script src="js/main.js"></script>
 </body>
 </html>

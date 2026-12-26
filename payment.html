@@ -6,76 +6,93 @@
   <title>Secure Payment | Royal Stay Hotel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <div class="preloader"><div class="crown">👑</div><div class="ring"></div><div class="brand-text">Royal Stay</div></div>
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
   <nav class="navbar" id="navbar">
     <div class="container">
-      <a href="index.html" class="nav-brand">Royal<span>Stay</span></a>
+      <a href="index.html" class="nav-brand"><span class="crown-icon">👑</span>Royal<span>Stay</span></a>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="rooms.html">Rooms</a></li>
-        <li><a href="marriage-hall.html">Marriage Hall</a></li>
+        <li><a href="marriage-hall.html">Marriage Halls</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
+      <button class="nav-toggle" id="nav-toggle">☰</button>
     </div>
   </nav>
 
   <section class="payment-page">
-    <div class="payment-hero reveal">
-      <h2 class="section-title">Secure Checkout</h2>
-      <p>Complete your booking with safe online payment.</p>
-    </div>
-
-    <div class="payment-wrap reveal">
-      <div class="payment-order">
-        <h3>Order Summary</h3>
-        <div id="order-summary"></div>
+    <div class="container">
+      <div class="payment-hero">
+        <span class="eyebrow">Checkout</span>
+        <h2 class="section-title" style="margin-bottom:6px;">Secure Payment</h2>
+        <p>Your booking is almost confirmed — complete payment to lock it in.</p>
       </div>
 
-      <form id="payment-form" class="card-form">
-        <div class="card-inputs">
+      <div class="payment-wrap">
+        <div class="payment-order">
+          <h3>🧾 Order Summary</h3>
+          <div id="order-summary"></div>
+        </div>
+
+        <form id="payment-form">
+          <div class="form-group">
+            <label>Choose Payment Method</label>
+            <div class="pay-methods">
+              <button type="button" class="pay-method active" data-method="Credit Card">💳 Credit</button>
+              <button type="button" class="pay-method" data-method="Debit Card">🏧 Debit</button>
+              <button type="button" class="pay-method" data-method="UPI">📱 UPI</button>
+              <button type="button" class="pay-method" data-method="Net Banking">🏦 NetBanking</button>
+            </div>
+          </div>
+
           <div class="form-group">
             <label>Cardholder Name</label>
             <input type="text" id="pay-name" placeholder="JOHN DOE" required>
           </div>
+
           <div class="form-group">
             <label>Card Number</label>
-            <input type="text" id="pay-card" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            <input type="text" id="pay-card" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" required>
           </div>
-          <div class="form-group">
-            <label>Expiry (MM/YY)</label>
-            <input type="text" id="pay-expiry" placeholder="12/28" maxlength="5" required>
-          </div>
-          <div class="form-group">
-            <label>CVV</label>
-            <input type="text" id="pay-cvv" placeholder="123" maxlength="3" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Payment Method</label>
-          <select id="pay-method">
-            <option value="Credit Card">Credit Card</option>
-            <option value="Debit Card">Debit Card</option>
-            <option value="UPI">UPI</option>
-            <option value="Net Banking">Net Banking</option>
-          </select>
-        </div>
-        <p class="security-note">🔒 Your payment is secured with 256-bit SSL encryption.</p>
-        <button type="submit" class="btn btn-gold btn-block">Pay Now ₹<span id="pay-amount">0</span></button>
-      </form>
 
-      <div id="payment-success" style="display:none;">
-        <div style="font-size:3rem;margin-bottom:16px;">✅</div>
-        <h3>Payment Successful!</h3>
-        <p>Your booking has been confirmed. A confirmation has been sent to your email.</p>
-        <p><strong>Transaction ID:</strong> <span id="txn-id"></span></p>
-        <a href="index.html" class="btn btn-primary">Back to Home</a>
+          <div class="card-inputs">
+            <div class="form-group">
+              <label>Expiry (MM/YY)</label>
+              <input type="text" id="pay-expiry" placeholder="12/28" maxlength="5" inputmode="numeric" required>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" id="pay-cvv" placeholder="•••" maxlength="3" inputmode="numeric" required>
+            </div>
+          </div>
+
+          <p class="security-note">🔒 Secured with 256-bit SSL encryption. This is a demo payment simulation — no real money is charged.</p>
+          <button type="submit" class="btn btn-gold btn-block">🔐 Pay ₹<span id="pay-amount">0</span> Now</button>
+        </form>
+
+        <div id="payment-success" class="success-box" style="display:none;">
+          <div class="tick">✓</div>
+          <h3>Payment Successful!</h3>
+          <p>Your booking has been confirmed. A confirmation email has been sent.</p>
+          <div class="txn-chip">Transaction ID: <span id="txn-id"></span></div>
+          <div class="hero-actions" style="justify-content:center;">
+            <a href="index.html" class="btn btn-primary">Back to Home</a>
+            <a href="rooms.html" class="btn btn-outline">Book Another</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <button class="back-to-top" aria-label="Back to top">↑</button>
   <script src="js/main.js"></script>
 </body>
 </html>
